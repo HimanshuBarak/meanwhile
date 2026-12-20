@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Meanwhile · Today</title>
+<style>
+:root{
+  --orange:#D77757; --orange-deep:#B9502F; --orange-hi:#F4B49A;
+  --ink:#201813; --ink-2:#5B4C43; --ink-3:#9A8A80;
+  --paper:#FBF8F4;
+  --yt:#FF2D2D; --lc:#FFA116; --blog:#3D7BFF;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  background:var(--paper); color:var(--ink); overflow:hidden;
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+/* the world: warm white, orange light, a floor that recedes */
+.world{position:fixed;inset:0;overflow:hidden;perspective:1100px}
+.glow{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
+.g1{width:62vmax;height:62vmax;left:-14vmax;top:-26vmax;background:radial-gradient(circle,#FFD9C7,transparent 65%)}
+.g2{width:50vmax;height:50vmax;right:-16vmax;top:8vmax;background:radial-gradient(circle,#FFE7B8,transparent 65%)}
+.g3{width:44vmax;height:44vmax;left:24vmax;bottom:-30vmax;background:radial-gradient(circle,#F7C2AE,transparent 62%)}
+.floor{position:absolute;left:-50%;right:-50%;bottom:-38%;height:90%;
+  transform:rotateX(74deg);transform-origin:50% 0;
+  background-image:linear-gradient(rgba(215,119,87,.16) 1.5px,transparent 1.5px),linear-gradient(90deg,rgba(215,119,87,.16) 1.5px,transparent 1.5px);
+  background-size:84px 84px;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0%,#000 35%,#000 70%,transparent 100%);mask-image:linear-gradient(to bottom,transparent,#000 35%,#000 70%,transparent)}
+
+.stage{position:relative;height:100%;display:flex;flex-direction:column;justify-content:center;padding:5vh 6vw 4vh;gap:3.2vh;max-width:1500px;margin:0 auto}
+
+.top{display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:-.01em;font-size:18px}
+.orb{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:18px;
+  background:radial-gradient(circle at 32% 28%,var(--orange-hi),var(--orange) 55%,var(--orange-deep));
+  box-shadow:0 8px 18px -6px rgba(185,80,47,.7), inset 0 -3px 6px rgba(120,40,20,.35), inset 0 2px 3px rgba(255,255,255,.6)}
+.date{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3)}
+
+.hero .k{font-size:clamp(20px,2.3vw,34px);font-weight:600;color:var(--ink-2);letter-spacing:-.02em}
+.big{position:relative;font-size:clamp(90px,13.5vw,220px);font-weight:800;letter-spacing:-.06em;line-height:.9;margin:.06em 0 .1em -.04em;display:inline-block}
+.big .ext{position:absolute;inset:0;color:#B85E3F;text-shadow:0 1px 0 #C66A4A,0 2px 0 #BF6445,0 3px 0 #B85E3F,0 4px 0 #B1583A,0 5px 0 #A95235,0 6px 0 #A14C30,0 7px 0 #99462B,0 8px 0 #914027,0 9px 0 #893A23,0 30px 34px rgba(120,45,15,.42),0 12px 14px rgba(120,45,15,.25)}
+.big .face{position:relative;background:linear-gradient(175deg,#F8C2AA 0%,#E48A68 38%,var(--orange) 60%,#B9502F 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sentence{font-size:clamp(22px,2.4vw,38px);font-weight:650;letter-spacing:-.025em;line-height:1.25;max-width:24em;color:var(--ink)}
+.sentence em{font-style:normal;-webkit-box-decoration-break:clone;box-decoration-break:clone;border-radius:.2em;background:linear-gradient(transparent 58%,rgba(215,119,87,.28) 58%)}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2vw;perspective:1400px}
+.card{position:relative;border-radius:28px;padding:24px 24px 22px;min-height:190px;
+  background:linear-gradient(140deg,rgba(255,255,255,.92),rgba(255,255,255,.58));
+  -webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff, inset 0 -2px 0 rgba(215,119,87,.08), 0 40px 60px -30px rgba(90,40,15,.45), 0 12px 24px -12px rgba(90,40,15,.25);
+  transform:rotateX(9deg) translateZ(0);transform-origin:50% 100%;
+  animation:rise .9s cubic-bezier(.2,1.2,.4,1) both}
+.card:nth-child(1){transform:rotateX(9deg) rotateY(7deg)}
+.card:nth-child(3){transform:rotateX(9deg) rotateY(-7deg)}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}
+@keyframes rise{from{opacity:0;translate:0 40px}to{opacity:1;translate:0 0}}
+.chead{display:flex;align-items:center;gap:14px}
+.icon{width:58px;height:58px;border-radius:18px;display:grid;place-items:center;position:relative;flex:none}
+.icon::after{content:"";position:absolute;inset:3px 6px auto;height:40%;border-radius:14px 14px 30px 30px;background:linear-gradient(rgba(255,255,255,.65),rgba(255,255,255,0))}
+.i-yt{background:radial-gradient(circle at 30% 25%,#FF8A8A,var(--yt) 55%,#B30F0F);box-shadow:0 14px 22px -10px rgba(200,20,20,.7),inset 0 -4px 8px rgba(110,0,0,.35)}
+.i-lc{background:radial-gradient(circle at 30% 25%,#FFD27A,var(--lc) 55%,#C26A00);box-shadow:0 14px 22px -10px rgba(200,120,0,.7),inset 0 -4px 8px rgba(110,50,0,.35)}
+.i-blog{background:radial-gradient(circle at 30% 25%,#9DBBFF,var(--blog) 55%,#1840B8);box-shadow:0 14px 22px -10px rgba(30,70,200,.7),inset 0 -4px 8px rgba(0,20,110,.35)}
+.icon svg{width:28px;height:28px;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
+.num{font-size:58px;font-weight:800;letter-spacing:-.05em;line-height:1}
+.lbl{font-size:15px;font-weight:650;color:var(--ink-2);letter-spacing:-.01em;margin-top:2px}
+.items{margin-top:16px;display:flex;flex-direction:column;gap:7px}
+.item{font-size:13.5px;color:var(--ink-2);font-weight:550;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;gap:8px;align-items:center}
+.item::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.45}
+.item.none{color:var(--ink-3);font-weight:500}
+.item.none::before{display:none}
+
+.day{border-radius:22px;padding:16px 20px 14px;background:linear-gradient(140deg,rgba(255,255,255,.85),rgba(255,255,255,.5));
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.95);
+  box-shadow:inset 0 1px 0 #fff,0 22px 40px -26px rgba(90,40,15,.4)}
+.dayhead{display:flex;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.legend{display:flex;gap:16px}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block}
+.track{position:relative;height:30px;border-radius:10px;background:rgba(32,24,19,.05);box-shadow:inset 0 2px 4px rgba(32,24,19,.08);overflow:hidden}
+.lane{position:absolute;left:0;right:0}
+.lane.w{top:3px;height:11px}.lane.b{bottom:3px;height:11px}
+.seg{position:absolute;top:0;bottom:0;border-radius:4px;min-width:3px}
+.seg.w{background:linear-gradient(var(--orange-hi),var(--orange) 60%,var(--orange-deep));box-shadow:0 2px 6px -2px rgba(185,80,47,.6)}
+.seg.youtube{background:linear-gradient(#FF8080,var(--yt))}
+.seg.leetcode{background:linear-gradient(#FFD27A,var(--lc))}
+.seg.blog{background:linear-gradient(#9DBBFF,var(--blog))}
+.ticks{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin-top:6px;font-variant-numeric:tabular-nums;font-weight:600}
+.foot{display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--ink-3);font-weight:600}
+.foot b{color:var(--orange);font-weight:750}
+
+body.still .card{animation:none}
+/* 9:16, for the reel: open tally.html#story */
+body.story .stage{max-width:none;width:100%;padding:7vh 7vw 6vh;gap:3.4vh;justify-content:flex-start}
+body.story .big{font-size:24vw;margin-top:.1em}
+body.story .hero .k{font-size:5vw}
+body.story .sentence{font-size:5.6vw}
+body.story .cards{grid-template-columns:1fr;gap:2.2vh}
+body.story .card{min-height:0;padding:22px 24px;transform:rotateX(6deg)!important}
+body.story .chead{gap:18px}
+body.story .items{margin-top:10px}
+body.story .foot{margin-top:auto}
+</style>
+</head>
+<body>
+<div class="world"><div class="glow g1"></div><div class="glow g2"></div><div class="glow g3"></div><div class="floor"></div></div>
+<main class="stage" id="stage"></main>
+<script>
+(function () {
+var DATA = /*MEANWHILE_DATA*/null;
+
+// Opened straight from the plugin folder: show a sample day
+if (!DATA) {
+  var base = Date.UTC(2026, 11, 6, 4, 0, 0)
+  var H = 3600e3, M = 60e3
+  DATA = {
+    date: '2026-12-06', tzOffsetMs: 19800e3, sample: true,
+    tally: { workMs: 2 * H + 40 * M, breakMs: 1 * H + 52 * M, episodes: 1, watchingMin: 58, solved: 4, posts: 2, switches: 23, returns: 23 },
+    work: [[base, base + 22 * M], [base + 40 * M, base + 75 * M], [base + 1.6 * H, base + 2.3 * H], [base + 3 * H, base + 3.4 * H], [base + 4.2 * H, base + 4.9 * H], [base + 5.3 * H, base + 5.6 * H]],
+    breaks: [[base + 2 * M, base + 21 * M, 'leetcode'], [base + 41 * M, base + 74 * M, 'youtube'], [base + 1.62 * H, base + 2.28 * H, 'youtube'], [base + 3.02 * H, base + 3.38 * H, 'blog'], [base + 4.22 * H, base + 4.88 * H, 'leetcode'], [base + 5.32 * H, base + 5.58 * H, 'blog']],
+    videos: [{ title: "Let's build GPT: from scratch, in code, spelled out.", pct: 1, seconds: 6960 }],
+    solved: ['Merge Sorted Array', 'Remove Element', 'Majority Element', 'Rotate Array'],
+    posts: [{ title: 'How to Do Great Work', pct: 1 }, { title: 'The Best Essay', pct: .92 }]
+  }
+}
+if (/story/.test(location.hash)) document.body.classList.add('story')
+if (/still/.test(location.hash)) document.body.classList.add('still')
+
+function fmtDur(ms) {
+  var m = Math.round(ms / 60000)
+  if (m < 1) return Math.max(0, Math.round(ms / 1000)) + 's'
+  var h = Math.floor(m / 60)
+  return h ? h + 'h ' + (m % 60) + 'm' : m + 'm'
+}
+function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n }
+function plural(n, one, many) { return n === 1 ? one : (many || one + 's') }
+var ICONS = {
+  yt: '<svg viewBox="0 0 24 24"><path fill="#fff" d="M8 5.5v13a1 1 0 0 0 1.5.86l10.4-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>',
+  lc: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg>',
+  blog: '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"><path d="M3 5.5c3-1.3 6-1.3 9 .8v13c-3-2.1-6-2.1-9-.8zM21 5.5c-3-1.3-6-1.3-9 .8v13c3-2.1 6-2.1 9-.8z"/></svg>'
+}
+
+var t = DATA.tally
+var d = new Date(Date.parse(DATA.date + 'T12:00:00Z'))
+var dateText = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
+var stage = document.getElementById('stage')
+
+var top = el('div', 'top')
+var brand = el('div', 'brand'); var orb = el('div', 'orb', '✻'); brand.appendChild(orb); brand.appendChild(el('span', null, 'Meanwhile'))
+top.appendChild(brand); top.appendChild(el('div', 'date', 'Today · ' + dateText + (DATA.sample ? ' · sample' : '')))
+stage.appendChild(top)
+
+var hero = el('section', 'hero')
+hero.appendChild(el('div', 'k', 'Today Claude worked'))
+var big = el('div', 'big'); var bigText = fmtDur(t.workMs)
+big.appendChild(el('span', 'ext', bigText)); var face = el('span', 'face', bigText); face.setAttribute('data-t', bigText); big.appendChild(face)
+hero.appendChild(big)
+var s = el('div', 'sentence')
+var parts = []
+if (t.episodes) parts.push(['watched ', t.episodes + ' ' + plural(t.episodes, 'episode')])
+else if (t.watchingMin) parts.push(['watched ', t.watchingMin + ' min of video'])
+if (t.solved) parts.push(['solved ', t.solved + ' LeetCode ' + plural(t.solved, 'problem')])
+if (t.posts) parts.push(['read ', t.posts + ' blog ' + plural(t.posts, 'post')])
+s.appendChild(document.createTextNode('And you '))
+if (!parts.length) { s.appendChild(document.createTextNode('took ')); s.appendChild(el('em', null, t.switches + ' ' + plural(t.switches, 'break'))) }
+parts.forEach(function (p, i) {
+  if (i) s.appendChild(document.createTextNode(i === parts.length - 1 ? ' and ' : ', '))
+  s.appendChild(document.createTextNode(p[0])); s.appendChild(el('em', null, p[1]))
+})
+s.appendChild(document.createTextNode('.'))
+hero.appendChild(s)
+stage.appendChild(hero)
+
+var cards = el('section', 'cards')
+function card(icon, cls, n, label, items, empty) {
+  var c = el('div', 'card'); var h = el('div', 'chead')
+  var i = el('div', 'icon ' + cls); i.innerHTML = ICONS[icon]; h.appendChild(i)
+  var b = el('div'); b.appendChild(el('div', 'num', String(n))); b.appendChild(el('div', 'lbl', label)); h.appendChild(b)
+  c.appendChild(h)
+  var list = el('div', 'items')
+  if (!items.length) list.appendChild(el('div', 'item none', empty))
+  items.slice(0, 3).forEach(function (x) { list.appendChild(el('div', 'item', x)) })
+  if (items.length > 3) list.appendChild(el('div', 'item none', '+ ' + (items.length - 3) + ' more'))
+  c.appendChild(list)
+  return c
+}
+var vids = DATA.videos.slice().sort(function (a, b) { return b.pct - a.pct }).map(function (v) { return (v.pct >= .9 ? '' : Math.round(v.pct * 100) + '% · ') + v.title })
+cards.appendChild(card('yt', 'i-yt', t.episodes, plural(t.episodes, 'episode') + ' watched' + (t.watchingMin ? ' · ' + t.watchingMin + ' min' : ''), vids, 'Nothing yet'))
+cards.appendChild(card('lc', 'i-lc', t.solved, 'LeetCode ' + plural(t.solved, 'problem') + ' solved', DATA.solved, 'Nothing yet'))
+var posts = DATA.posts.filter(function (p) { return p.pct >= .85 }).map(function (p) { return p.title })
+cards.appendChild(card('blog', 'i-blog', t.posts, 'blog ' + plural(t.posts, 'post') + ' read', posts, 'Nothing yet'))
+stage.appendChild(cards)
+
+// the day: when Claude worked (top lane) and what you did meanwhile (bottom lane)
+var all = DATA.work.concat(DATA.breaks)
+if (all.length) {
+  var t0 = Math.min.apply(null, all.map(function (x) { return x[0] }))
+  var t1 = Math.max.apply(null, all.map(function (x) { return x[1] }))
+  var pad = Math.max(10 * 60e3, (t1 - t0) * .03); t0 -= pad; t1 += pad
+  var span = Math.max(1, t1 - t0)
+  var day = el('section', 'day')
+  var dh = el('div', 'dayhead'); dh.appendChild(el('span', null, 'Your day'))
+  var lg = el('div', 'legend')
+  ;[['Claude working', 'var(--orange)'], ['YouTube', 'var(--yt)'], ['LeetCode', 'var(--lc)'], ['Blog', 'var(--blog)']].forEach(function (x) {
+    var sp = el('span'); var i = el('i'); i.style.background = x[1]; sp.appendChild(i); sp.appendChild(document.createTextNode(x[0])); lg.appendChild(sp)
+  })
+  dh.appendChild(lg); day.appendChild(dh)
+  var track = el('div', 'track'); var lw = el('div', 'lane w'); var lb = el('div', 'lane b')
+  function seg(lane, a, b, cls) { var g = el('div', 'seg ' + cls); g.style.left = ((a - t0) / span * 100) + '%'; g.style.width = ((b - a) / span * 100) + '%'; lane.appendChild(g) }
+  DATA.work.forEach(function (w) { seg(lw, w[0], w[1], 'w') })
+  DATA.breaks.forEach(function (b) { seg(lb, b[0], b[1], b[2]) })
+  track.appendChild(lw); track.appendChild(lb); day.appendChild(track)
+  var ticks = el('div', 'ticks')
+  for (var k = 0; k <= 4; k++) {
+    var ms = t0 + span * k / 4 + DATA.tzOffsetMs
+    var dd = new Date(ms); var hh = dd.getUTCHours(), mm = dd.getUTCMinutes()
+    ticks.appendChild(el('span', null, ((hh + 11) % 12 + 1) + ':' + (mm < 10 ? '0' : '') + mm + (hh < 12 ? ' am' : ' pm')))
+  }
+  day.appendChild(ticks)
+  stage.appendChild(day)
+}
+
+var foot = el('div', 'foot')
+var fl = el('span'); fl.appendChild(document.createTextNode('Claude worked. ')); fl.appendChild(el('b', null, 'You didn’t wait.'))
+foot.appendChild(fl)
+foot.appendChild(el('span', null, t.switches + ' ' + plural(t.switches, 'break') + ' · ' + fmtDur(t.breakMs) + ' away from the terminal'))
+stage.appendChild(foot)
+})()
+</script>
+</body>
+</html>

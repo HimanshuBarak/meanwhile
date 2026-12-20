@@ -1,0 +1,9 @@
+{
+  "name": "meanwhile",
+  "displayName": "Meanwhile",
+  "version": "0.1.7",
+  "description": "Take a real break while Claude works (YouTube, LeetCode, your blog), and get pulled back the moment Claude is done or needs you.",
+  "author": { "name": "Himanshu Barak" },
+  "license": "MIT",
+  "keywords": ["break", "focus", "youtube", "leetcode", "mod", "macos"]
+}

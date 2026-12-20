@@ -1,0 +1,13 @@
+{
+  "name": "meanwhile",
+  "description": "Take a break while Claude works; get pulled back when it's done",
+  "owner": {
+    "name": "Himanshu Barak"
+  },
+  "plugins": [
+    {
+      "name": "meanwhile",
+      "source": "./plugin"
+    }
+  ]
+}
